@@ -41,7 +41,7 @@ public class TestCreateTable {
     @Test
     public void createTable() {
         Transaction.transaction(database, () -> {
-            SchemaUtils.create(employees);
+            SchemaUtils.createTables(employees);
 
             employees.insert(statement -> {
                 statement.set(employees.name, "Alice");
@@ -89,7 +89,7 @@ public class TestCreateTable {
     @Test
     public void dropTable() {
         Transaction.transaction(database, () -> {
-            SchemaUtils.drop(employees);
+            SchemaUtils.dropTables(employees);
         });
     }
 }

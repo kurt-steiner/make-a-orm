@@ -8,12 +8,11 @@ import jakarta.annotation.Nonnull;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class SchemaUtils {
-    // 1. create(Table...)
-    public static void create(@Nonnull Table... tables) {
+    // 请自己手动指定创建顺序，这里不进行 依赖解析
+    public static void createTables(@Nonnull Table... tables) {
         Connection connection = Transaction.currentConnection();
 
         try {
@@ -31,17 +30,9 @@ public class SchemaUtils {
         }
     }
 
-    // 2. createStatements(Table)
-    @Nonnull
-    public static String createStatement(@Nonnull Table table) {
-        return table.toSQL();
-    }
 
-    // 3. sortTablesWithReference(ArrayList<Table>)
-    // 4. using graph, traverse by its depth, and sort -> List<Table>
 
-    // 5. drop
-    public static void drop(@Nonnull Table... tables) {
+    public static void dropTables(@Nonnull Table... tables) {
         Connection connection = Transaction.currentConnection();
 
         try {
@@ -60,5 +51,10 @@ public class SchemaUtils {
         } catch (SQLException exception) {
             throw Errors.DropTableError.cause(exception);
         }
+    }
+
+    @Nonnull
+    static String createStatement(@Nonnull Table table) {
+        return table.toSQL();
     }
 }

@@ -7,12 +7,12 @@ import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.transactions.transaction
 import org.junit.jupiter.api.Test
 
-object Customers: IntIdTable("customers") {
+private object Customers: IntIdTable("customers") {
     val name = text("name")
     val email = text("email")
 }
 
-object Orders: IntIdTable("orders") {
+private object Orders: IntIdTable("orders") {
     val customerId = integer("customer_id")
     val product = text("product")
     val amount = integer("amount")
