@@ -40,10 +40,10 @@ public abstract class Table implements IToSQL {
     @Nonnull
     private final String name;
     // 不要修改 primaryKey 的获取 顺序，不然就会 因为 初始顺序不对，导致 `idName` 为空
-    // 最烦的就是这玩意了，不要再构造函数中调用这些 abstract 方法
+    // 最烦的就是这玩意了，不要在构造函数中调用这些 abstract 方法
     @Nullable
     private PrimaryKey primaryKey;
-    private boolean primaryKeyAlreadySet;
+    // private boolean primaryKeyAlreadySet;
     @Nonnull
     public List<ForeignKey<?>> foreignKeys;
     @Nonnull
@@ -60,7 +60,8 @@ public abstract class Table implements IToSQL {
         this.foreignKeys = new ArrayList<>();
         this.columns = new ArrayList<>();
         this.checks = new ArrayList<>();
-        this.primaryKeyAlreadySet = false;
+        // this.primaryKeyAlreadySet = false;
+        this.primaryKey = null;
     }
 
     @Nullable
@@ -221,10 +222,14 @@ public abstract class Table implements IToSQL {
     public SelectStatement selectAll() {
         List<Column<?>> slices = new ArrayList<>();
 
-        if (!this.primaryKeyAlreadySet) {
+        if (this.primaryKey == null) {
+            this.primaryKey = primaryKey();
+        }
+
+        /*if (!this.primaryKeyAlreadySet) {
             this.primaryKey = primaryKey();
             this.primaryKeyAlreadySet = true;
-        }
+        }*/
 
         if (this.primaryKey != null && this.primaryKey instanceof PrimaryKey.Single<?> key) {
             slices.add(key.fromColumn);
@@ -268,10 +273,14 @@ public abstract class Table implements IToSQL {
     @Override
     @Nonnull
     public String toSQL() {
-        if (!this.primaryKeyAlreadySet) {
+        if (this.primaryKey == null) {
+            this.primaryKey = primaryKey();
+        }
+
+        /*if (!this.primaryKeyAlreadySet) {
             this.primaryKey = primaryKey();
             this.primaryKeyAlreadySet = true;
-        }
+        }*/
 
         validateColumns();
 

@@ -14,7 +14,7 @@
 |:--|:--|:--|
 |`DateColumn`|`LocalDate`| `Types.DATE`|
 |`TimeColumn`|`LocalTime`| `Types.TIME`|
-|`TimestampColumn`| |`LocalDateTime`| `Types.TIMESTAMP` |
+|`TimestampColumn` |`LocalDateTime`| `Types.TIMESTAMP` |
 
 数字类型
 |column字段类型|Java类型|对应JDBC类型|
@@ -379,6 +379,3 @@ Transaction.transaction(database, () -> {
 
 如何使用？\
 对以一个字段`column`，可以在`where`子句中写 `where(column.between(0, 100))`
-## 更多细节
-
-更多实现细节和详情请看[overview](./docs/overview.typ)
