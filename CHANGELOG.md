@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.3.0] - 2026-12.22
+
+把README文档做好了，准备做实现文档
+
 ## [v0.3.0] - 2025-9-5
 
 好久没写这个项目了，忘了好多，打算大规模重构一遍
@@ -59,7 +63,7 @@ delete 并加上 where 语句
 - [x] [compare](./src/main/java/com/steiner/make_a_orm/column/trait/ICompareColumn.java)
 - [x] [compare date](./src/main/java/com/steiner/make_a_orm/column/trait/ICompareDateColumn.java)
 - [x] [default value](./src/main/java/com/steiner/make_a_orm/column/trait/IDefaultValueColumn.java)
-- [x] [equal] (./src/main/java/com/steiner/make_a_orm/column/trait/IEqualColumn.java)
+- [x] [equal](./src/main/java/com/steiner/make_a_orm/column/trait/IEqualColumn.java)
 - [x] [in list](./src/main/java/com/steiner/make_a_orm/column/trait/IInListColumn.java)
 - [x] [like](./src/main/java/com/steiner/make_a_orm/column/trait/ILikeColumn.java)
 - [x] [null or not](./src/main/java/com/steiner/make_a_orm/column/trait/INullOrNotColumn.java)

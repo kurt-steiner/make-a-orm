@@ -137,20 +137,28 @@ public class TestORM {
     // TODO: 3. 测试 外键
     @Test
     public void testForeignKey() {
-        var scores = new IntIdTable("scores", Dialects.PostgreSQL) {
-            IntegerColumn score = integer("score").uniqueIndex();
+        var Scores = new IntIdTable("scores", Dialects.PostgreSQL) {
+            public final IntegerColumn score = integer("score").uniqueIndex()
+                    .check("check_score", column -> column.greaterEq(0)
+                            .and(column.lessEq(100)));
         };
 
+//        var Users = new IntIdTable("users", Dialects.PostgreSQL) {
+//            public final CharacterVaryingColumn name = characterVarying("name", 50);
+//            public final CharacterVaryingColumn password = characterVarying("password", 50);
+//            public final ForeignKey<IntegerColumn> score = reference("score", Scores.score);
+//        };
+
         class Users extends Table {
-            CharacterVaryingColumn name;
-            CharacterVaryingColumn password;
-            ForeignKey<IntegerColumn> score;
+            public final CharacterVaryingColumn name;
+            public final CharacterVaryingColumn password;
+            public final ForeignKey<IntegerColumn> score;
 
             public Users() {
                 super("users", Dialects.PostgreSQL);
                 this.name = characterVarying("name", 50);
                 this.password = characterVarying("password", 50);
-                this.score = reference("score", scores.score);
+                this.score = reference("score", Scores.score);
                 // primaryKey(name, password);
             }
 
@@ -159,10 +167,10 @@ public class TestORM {
                 return new PrimaryKey.Composite(name, password);
             }
         }
-
-        Users users = new Users();
-        System.out.println(scores.toSQL());
-        System.out.println(users.toSQL());
+//
+//        Users users = new Users();
+//        System.out.println(scores.toSQL());
+//        System.out.println(users.toSQL());
     }
 
     // TODO: 测试 check 限制

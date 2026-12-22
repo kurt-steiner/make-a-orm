@@ -33,8 +33,8 @@ public class ForeignKey<T extends Column<?>> extends Key {
                 .append(referenceColumn.typeQuote(referenceColumn.dialect))
                 .append(" ");
 
-        if (isNullable) {
-            stringBuilder.append("null")
+        if (!isNullable) {
+            stringBuilder.append("not null")
                     .append(" ");
         }
 
